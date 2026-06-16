@@ -1,8 +1,11 @@
+from dotenv import load_dotenv
 import google.generativeai as genai
 import os
-FILENAME = os.path.join(os.path.dirname(__file__),"Tasks.txt")
 
-genai.configure(api_key="AQ.Ab8RN6KE5MnLcmZ3Tsmubt_Wm8hMoUpUIXYvtx6qYqFjQf6eWw")
+FILENAME = os.path.join(os.path.dirname(__file__),"Tasks.txt")
+load_dotenv("Keys.env")
+api_key = os.getenv("GEMINI_API_KEY")
+genai.configure(api_key=api_key)
 model = genai.GenerativeModel("gemini-2.5-flash")
 tasks = []
 #-------------------Functions------------------#
